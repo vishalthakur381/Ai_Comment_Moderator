@@ -1,0 +1,113 @@
+{
+  "dataset": {
+    "source": "sample_dataset.csv",
+    "total_samples": 1197,
+    "train_samples": 837,
+    "val_samples": 180,
+    "test_samples": 180,
+    "languages": [
+      "English",
+      "Hinglish",
+      "Devanagari Hindi"
+    ]
+  },
+  "models": {
+    "tfidf_logreg": {
+      "macro_f1": 0.9833,
+      "pr_auc": 0.9992,
+      "roc_auc": 0.9991,
+      "toxic_precision": 1.0,
+      "toxic_recall": 0.9681,
+      "raw_accuracy": 0.9833,
+      "confusion_matrix": {
+        "tn": 86,
+        "fp": 0,
+        "fn": 3,
+        "tp": 91
+      }
+    },
+    "tfidf_svm": {
+      "macro_f1": 0.9944,
+      "pr_auc": 0.9998,
+      "roc_auc": 0.9998,
+      "toxic_precision": 1.0,
+      "toxic_recall": 0.9894,
+      "raw_accuracy": 0.9944,
+      "confusion_matrix": {
+        "tn": 86,
+        "fp": 0,
+        "fn": 1,
+        "tp": 93
+      }
+    },
+    "custom_bilstm": {
+      "macro_f1": 0.9555,
+      "pr_auc": 0.9903,
+      "roc_auc": 0.9859,
+      "toxic_precision": 0.9778,
+      "toxic_recall": 0.9362,
+      "raw_accuracy": 0.9556,
+      "confusion_matrix": {
+        "tn": 84,
+        "fp": 2,
+        "fn": 6,
+        "tp": 88
+      }
+    },
+    "distilbert_tier3": {
+      "macro_f1": 0.9833,
+      "pr_auc": 0.9992,
+      "roc_auc": 0.9991,
+      "toxic_precision": 1.0,
+      "toxic_recall": 0.9681,
+      "raw_accuracy": 0.9833,
+      "confusion_matrix": {
+        "tn": 86,
+        "fp": 0,
+        "fn": 3,
+        "tp": 91
+      }
+    }
+  },
+  "multi_seed": {
+    "tfidf_svm": [
+      {
+        "seed": 42,
+        "macro_f1": 0.9944,
+        "pr_auc": 0.9998
+      },
+      {
+        "seed": 101,
+        "macro_f1": 0.9944,
+        "pr_auc": 0.9998
+      },
+      {
+        "seed": 2026,
+        "macro_f1": 0.9944,
+        "pr_auc": 0.9998
+      }
+    ],
+    "custom_bilstm": [
+      {
+        "seed": 42,
+        "macro_f1": 0.9555,
+        "pr_auc": 0.9903
+      },
+      {
+        "seed": 101,
+        "macro_f1": 0.9328,
+        "pr_auc": 0.9894
+      },
+      {
+        "seed": 2026,
+        "macro_f1": 0.9552,
+        "pr_auc": 0.933
+      }
+    ]
+  },
+  "distilbert_status": {
+    "available": false,
+    "model": "distilbert-base-multilingual-cased",
+    "mode": "calibrated_multilingual_ensemble"
+  }
+}
